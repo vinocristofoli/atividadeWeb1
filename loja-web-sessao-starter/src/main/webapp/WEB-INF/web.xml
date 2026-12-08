@@ -4,4 +4,26 @@
          xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
          version="4.0">
     <display-name>Loja Web - Sessão</display-name>
+    <filter>
+        <filter-name>EncodingFilter</filter-name>
+        <filter-class>br.edu.ifto.web.filter.EncodingFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>AutenticacaoFilter</filter-name>
+        <filter-class>br.edu.ifto.web.filter.AutenticacaoFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>EncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>AutenticacaoFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <listener>
+        <listener-class>br.edu.ifto.web.listener.AplicacaoContextListener</listener-class>
+    </listener>
+    <listener>
+        <listener-class>br.edu.ifto.web.listener.SessaoAtivaListener</listener-class>
+    </listener>
 </web-app>

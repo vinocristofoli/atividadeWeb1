@@ -1,0 +1,8 @@
+br/edu/ifto/web/filter/AutenticacaoFilter.class
+br/edu/ifto/web/dao/ProdutoDAO.class
+br/edu/ifto/web/listener/AplicacaoContextListener.class
+br/edu/ifto/web/listener/SessaoAtivaListener.class
+br/edu/ifto/web/servlet/PedidoServlet.class
+br/edu/ifto/web/dao/UsuarioDAO.class
+br/edu/ifto/web/dao/PedidoDAO.class
+br/edu/ifto/web/filter/EncodingFilter.class

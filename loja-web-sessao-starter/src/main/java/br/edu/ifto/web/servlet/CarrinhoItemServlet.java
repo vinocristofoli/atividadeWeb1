@@ -1,6 +1,6 @@
 package br.edu.ifto.web.servlet;
 
-import br.edu.ifto.web.dao.ProdutoMemoriaRepository;
+import br.edu.ifto.web.dao.ProdutoDAO;
 import br.edu.ifto.web.model.CarrinhoCompras;
 import br.edu.ifto.web.model.ItemCarrinho;
 import br.edu.ifto.web.model.Produto;
@@ -12,10 +12,11 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
+import java.util.Optional;
 
 @WebServlet("/carrinho/itens")
 public class CarrinhoItemServlet extends HttpServlet {
-    private final ProdutoMemoriaRepository produtoRepository = new ProdutoMemoriaRepository();
+    private final ProdutoDAO produtoDAO = new ProdutoDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -46,14 +47,23 @@ public class CarrinhoItemServlet extends HttpServlet {
         }
 
         if (idStr != null && !idStr.isEmpty()) {
-            int id = Integer.parseInt(idStr);
+            long id;
+            try {
+                id = Long.parseLong(idStr);
+            } catch (NumberFormatException e) {
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Identificador de produto inválido.");
+                return;
+            }
 
             if ("remover".equalsIgnoreCase(acao)) {
                 cart.removeItem(id);
             } else {
-                Produto produto = produtoRepository.buscarPorId(id);
-                if (produto != null) {
-                    cart.addItem(new ItemCarrinho(produto, 1));
+                Optional<Produto> produto = produtoDAO.buscarPorId(id);
+                if (produto.isPresent()) {
+                    cart.addItem(new ItemCarrinho(produto.get(), 1));
+                } else {
+                    response.sendError(HttpServletResponse.SC_NOT_FOUND, "Produto não encontrado ou inativo.");
+                    return;
                 }
             }
         }

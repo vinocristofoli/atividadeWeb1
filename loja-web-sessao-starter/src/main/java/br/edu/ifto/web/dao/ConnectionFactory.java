@@ -8,11 +8,11 @@ public class ConnectionFactory {
     private static final String URL = System.getenv().getOrDefault(
         "DB_URL", "jdbc:postgresql://localhost:5432/loja_web");
     private static final String USER = System.getenv().getOrDefault("DB_USER", "postgres");
-    private static final String PASSWORD = System.getenv("faculdade1");
+    private static final String PASSWORD = System.getenv("DB_PASSWORD");
 
     static {
         try {
-            Class.forName("org.postgresql.Driver"); 
+            Class.forName("org.postgresql.Driver");
         } catch (ClassNotFoundException e) {
             throw new RuntimeException("Driver JDBC não encontrado.", e);
         }

@@ -16,18 +16,7 @@ public class CarrinhoServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        HttpSession session = request.getSession();
-        CarrinhoCompras cart = (CarrinhoCompras) session.getAttribute("carrinho");
-
-        if (cart != null) {
-            // Seta o carrinho no escopo da requisição
-            request.setAttribute("carrinho", cart);
-            request.setAttribute("totalQuantidade", cart.getTotalQuantidade());
-            request.setAttribute("valorTotal", cart.getTotal());
-            request.getRequestDispatcher("/WEB-INF/views/carrinho.jsp").forward(request, response);
-        } else {
-            response.sendRedirect("produtos");
-        }
+        response.sendRedirect(request.getContextPath() + "/carrinho/itens");
     }
 
     @Override

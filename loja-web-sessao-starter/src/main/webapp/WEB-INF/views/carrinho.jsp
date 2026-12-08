@@ -17,7 +17,7 @@
         <nav class="menu">
             <a href="${pageContext.request.contextPath}/">Início</a>
             <a href="${pageContext.request.contextPath}/produtos">Produtos</a>
-            <a class="ativo" href="${pageContext.request.contextPath}/carrinho/itens">Carrinho <span class="contador">3</span></a>
+            <a class="ativo" href="${pageContext.request.contextPath}/carrinho/itens">Carrinho <span class="contador">${totalQuantidade}</span></a>
         </nav>
     </div>
 </header>
@@ -31,6 +31,9 @@
 
     <div class="carrinho-layout">
         <section class="carrinho-produtos">
+            <c:if test="${not empty erroPedido}">
+                <p class="aviso" role="alert">${erroPedido}</p>
+            </c:if>
             <c:forEach var="item" items="${items}">
                 <div class="item-carrinho">
                     <div class="item-info">
@@ -41,6 +44,7 @@
 
                     <form action="${pageContext.request.contextPath}/carrinho/itens" method="POST">
                         <input type="hidden" name="id" value="${item.produto.id}" />
+                        <input type="hidden" name="acao" value="remover" />
                         <button type="submit" class="btn-remover">Remover</button>
                     </form>
                 </div>
@@ -52,6 +56,11 @@
             <div class="resumo-linha"><span>Itens</span><strong>${totalQuantidade}</strong></div>
             <div class="resumo-linha total"><span>Total</span><strong><fmt:formatNumber value="${valorTotal}" type="currency" currencySymbol="R$" /></strong></div>
             <a class="btn btn-secundario btn-bloco" href="${pageContext.request.contextPath}/produtos">Continuar comprando</a>
+            <c:if test="${not empty items}">
+                <form action="${pageContext.request.contextPath}/checkout" method="get">
+                    <button class="btn btn-primario btn-bloco" type="submit">Finalizar compra</button>
+                </form>
+            </c:if>
             <button class="btn btn-perigo btn-bloco" id="limpar-carrinho" type="button">Limpar carrinho</button>
             <p id="erro-limpar-carrinho" class="aviso" role="alert" hidden></p>
         </aside>

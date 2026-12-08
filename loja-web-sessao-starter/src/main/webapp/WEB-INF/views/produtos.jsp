@@ -12,20 +12,19 @@
     <div class="container topo-conteudo">
         <div><h1>Loja Web</h1></div>
         <nav class="menu">
-            <a href="index.jsp">Início</a>
-            <a class="ativo" href="produtos">Produtos</a>
-            <a href="carrinho">Carrinho <span class="contador">2</span></a>
+            <a href="${pageContext.request.contextPath}/">Início</a>
+            <a class="ativo" href="${pageContext.request.contextPath}/produtos">Produtos</a>
+            <a href="${pageContext.request.contextPath}/carrinho/itens">Carrinho <span class="contador">${sessionScope.carrinho.totalQuantidade}</span></a>
         </nav>
     </div>
 </header>
 <div class="grade-produtos">
-    <jsp:useBean id="produtos" scope="request" type="java.util.List"/>
     <c:forEach var="produto" items="${produtos}">
         <div class="produto-card">
             <h3>${produto.nome}</h3>
             <p>${produto.descricao}</p>
             <span class="preco">R$ ${produto.preco}</span>
-            <form action="carrinho/itens" method="post">
+            <form action="${pageContext.request.contextPath}/carrinho/itens" method="post">
                 <input type="hidden" name="id" value="${produto.id}" />
                 <button type="submit" class="btn btn-primario">Adicionar ao Carrinho</button>
             </form>

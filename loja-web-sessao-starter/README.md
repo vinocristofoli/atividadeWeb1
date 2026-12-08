@@ -8,7 +8,7 @@ Implementar uma pequena loja Web usando Java EE 8, Servlets, HttpSession, JSP, E
 
 ## PostgreSQL
 
-O login e o cadastro de usuários usam PostgreSQL via JDBC. O driver já é incluído pelo Maven. Por padrão, a aplicação conecta a `localhost:5432`, banco `loja_web`, usuário `postgres`. Configure as credenciais no ambiente antes de iniciar o servidor:
+O login, o cadastro, o catálogo e os pedidos usam DAOs JDBC com PostgreSQL. O driver já é incluído pelo Maven. Por padrão, a aplicação conecta a `localhost:5432`, banco `loja_web`, usuário `postgres`. Configure as credenciais no ambiente antes de iniciar o servidor:
 
 ```powershell
 $env:DB_USER = "postgres"
@@ -24,17 +24,20 @@ createdb -U postgres loja_web
 psql -U postgres -d loja_web -f src/main/resources/db/schema.sql
 ```
 
-O cadastro persiste em `usuario`; o índice único impede e-mails duplicados sem diferenciar maiúsculas de minúsculas.
+O schema cria `usuario`, `produto`, `pedido` e `pedido_item`, incluindo as chaves estrangeiras dos pedidos e dos itens, e insere produtos de exemplo caso ainda não existam. Reaplicar o arquivo é seguro e adiciona `usuario.ativo` a bancos criados com a versão anterior do schema. O índice único impede e-mails duplicados sem diferenciar maiúsculas de minúsculas.
+
+Na inicialização, o listener registra `inicioAplicacao` como um `Instant` e testa a conexão PostgreSQL, registrando falhas no log do contexto. O listener de sessão mantém `sessoesAtivas` no contexto com atualização sincronizada.
 
 ## Importante
 
-Os arquivos Java fornecidos são apenas esqueletos e não possuem a implementação da atividade.
-As páginas JSP possuem conteúdo estático propositalmente. O aluno deverá substituir os dados fixos por dados enviados pelos Servlets e acessados com Expression Language/JSTL.
+O fechamento da compra exige usuário autenticado. O usuário (`usuarioLogado`) e o carrinho (`carrinho`) ficam na `HttpSession`; o pedido e seus itens são persistidos em uma transação e o carrinho só é limpo após a confirmação.
 
 ## Endpoints esperados
 
 - GET `/produtos`
 - GET `/carrinho`
+- GET `/checkout`
+- POST `/pedidos`
 - POST `/carrinho/itens`
 - DELETE `/carrinho/itens?id={id}`
 - DELETE `/carrinho`

@@ -23,11 +23,10 @@
             <a href="${pageContext.request.contextPath}/carrinho/itens">Carrinho</a>
         </nav>
 
-        <!-- Bloco de Autenticação / Boas-vindas -->
         <div class="usuario-area">
             <c:choose>
                 <c:when test="${not empty sessionScope.usuarioLogado}">
-                    <span>Olá, <strong>${sessionScope.usuarioLogado.nome}</strong>!</span>
+                    <span>Olá, <strong>${sessionScope.usuarioLogado.nome}</strong></span>
                     <a href="${pageContext.request.contextPath}/logout" class="btn btn-secundario">Sair</a>
                 </c:when>
                 <c:otherwise>
@@ -51,6 +50,8 @@
 <footer>
     <div class="container">
         Programação para Web I
+        <p>Aplicação iniciada em: ${applicationScope.inicioAplicacao}</p>
+        <p>Sessões ativas: ${applicationScope.sessoesAtivas}</p>
     </div>
 </footer>
 

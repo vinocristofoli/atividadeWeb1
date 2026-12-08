@@ -40,7 +40,7 @@ public class CarrinhoCompras {
         return total;
     }
 
-    public void removeItem(int id) {
-        throw new UnsupportedOperationException("Unimplemented method 'removeItem'");
+    public void removeItem(long id) {
+        itens.removeIf(item -> item.getProduto().getId() == id);
     }
 }

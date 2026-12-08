@@ -1,0 +1,13 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Loja Web",
+			"type": "shell",
+			"command": "DB_URL=jdbc:postgresql://localhost:55432/loja_web DB_USER=postgres DB_PASSWORD=demo-local-only mvn -f loja-web-sessao-starter/pom.xml tomcat7:run",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

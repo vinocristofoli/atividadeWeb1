@@ -1,7 +1,6 @@
 package br.edu.ifto.web.servlet;
 
-import br.edu.ifto.web.dao.UsuarioJdbcRepository;
-import br.edu.ifto.web.dao.UsuarioRepository;
+import br.edu.ifto.web.dao.UsuarioDAO;
 import br.edu.ifto.web.model.Usuario;
 
 import javax.servlet.ServletException;
@@ -15,7 +14,7 @@ import java.io.IOException;
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
 
-    private final UsuarioRepository usuarioRepository = new UsuarioJdbcRepository();
+    private final UsuarioDAO usuarioDAO = new UsuarioDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -43,15 +42,13 @@ public class LoginServlet extends HttpServlet {
         String email = request.getParameter("email");
         String senha = request.getParameter("senha");
 
-        Usuario usuario = usuarioRepository.buscarPorEmailESenha(email, senha).orElse(null);
+        Usuario usuario = usuarioDAO.buscarPorEmailESenha(email, senha).orElse(null);
 
         if (usuario != null) {
-            // Autenticação válida
             HttpSession session = request.getSession();
             session.setAttribute("usuarioLogado", usuario);
             response.sendRedirect(request.getContextPath() + "/");
         } else {
-            // Validação falhou
             request.setAttribute("erro", "E-mail ou senha inválidos.");
             request.setAttribute("emailAnterior", email);
             request.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(request, response);
@@ -71,12 +68,11 @@ public class LoginServlet extends HttpServlet {
         }
 
         Usuario novoUsuario = new Usuario(nome.trim(), email.trim(), senha);
-        boolean cadastrou = usuarioRepository.cadastrar(novoUsuario);
+        Usuario usuarioCadastrado = usuarioDAO.cadastrar(novoUsuario).orElse(null);
 
-        if (cadastrou) {
-            // sucesso ao cadastrar, tbm loga o usuário
+        if (usuarioCadastrado != null) {
             HttpSession session = request.getSession();
-            session.setAttribute("usuarioLogado", novoUsuario);
+            session.setAttribute("usuarioLogado", usuarioCadastrado);
             response.sendRedirect(request.getContextPath() + "/");
         } else {
             request.setAttribute("erroCadastro", "Este e-mail já está cadastrado.");

@@ -1,8 +1,11 @@
 /workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/dao/ConnectionFactory.java
-/workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/dao/ProdutoMemoriaRepository.java
-/workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/dao/UsuarioJdbcRepository.java
-/workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/dao/UsuarioMemoriaRepository.java
-/workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/dao/UsuarioRepository.java
+/workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/dao/PedidoDAO.java
+/workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/dao/ProdutoDAO.java
+/workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/dao/UsuarioDAO.java
+/workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/filter/AutenticacaoFilter.java
+/workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/filter/EncodingFilter.java
+/workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/listener/AplicacaoContextListener.java
+/workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/listener/SessaoAtivaListener.java
 /workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/model/CarrinhoCompras.java
 /workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/model/ItemCarrinho.java
 /workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/model/Produto.java
@@ -11,4 +14,5 @@
 /workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/servlet/CarrinhoServlet.java
 /workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/servlet/LoginServlet.java
 /workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/servlet/LogoutServlet.java
+/workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/servlet/PedidoServlet.java
 /workspaces/atividadeWeb1/loja-web-sessao-starter/src/main/java/br/edu/ifto/web/servlet/ProdutoServlet.java
