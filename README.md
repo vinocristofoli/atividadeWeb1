@@ -1,4 +1,5 @@
 # Loja Web — projeto inicial
+Aluno: Vinícius Parente Cristófoli
 
 Projeto-base da atividade prática de Programação para Web I.
 

@@ -35,13 +35,11 @@
 <main class="login-container">
     <section class="login-card">
 
-        <!-- Alternador entre Login e Cadastro -->
         <div class="abas">
             <button type="button" class="aba-btn ${empty abaAtiva || abaAtiva == 'login' ? 'ativo' : ''}" onclick="alternarAba('login')">Entrar</button>
             <button type="button" class="aba-btn ${abaAtiva == 'cadastrar' ? 'ativo' : ''}" onclick="alternarAba('cadastrar')">Cadastrar-se</button>
         </div>
 
-        <!-- FORMULÁRIO DE LOGIN -->
         <div id="bloco-login" class="form-bloco ${empty abaAtiva || abaAtiva == 'login' ? 'ativo' : ''}">
             <div class="login-cabecalho">
                 <h2>Entre na sua conta</h2>
@@ -71,7 +69,6 @@
             </form>
         </div>
 
-        <!-- FORMULÁRIO DE CADASTRO -->
         <div id="bloco-cadastrar" class="form-bloco ${abaAtiva == 'cadastrar' ? 'ativo' : ''}">
             <div class="login-cabecalho">
                 <h2>Crie sua conta</h2>
