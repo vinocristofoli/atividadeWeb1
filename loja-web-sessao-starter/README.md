@@ -12,21 +12,19 @@ O login, o cadastro, o catálogo e os pedidos usam DAOs JDBC com PostgreSQL. O d
 
 ```powershell
 $env:DB_USER = "postgres"
-$env:DB_PASSWORD = "<senha do PostgreSQL>"
-# Opcional, se o host/porta/banco forem diferentes:
+$env:DB_PASSWORD = "<admin123>"
 $env:DB_URL = "jdbc:postgresql://localhost:5432/loja_web"
 ```
 
-Crie o banco (se ainda não existir) e aplique o schema:
+Crie o banco (se ainda não existir):
 
 ```powershell
 createdb -U postgres loja_web
-psql -U postgres -d loja_web -f src/main/resources/db/schema.sql
 ```
 
-O schema cria `usuario`, `produto`, `pedido` e `pedido_item`, incluindo as chaves estrangeiras dos pedidos e dos itens, e insere produtos de exemplo caso ainda não existam. Reaplicar o arquivo é seguro e adiciona `usuario.ativo` a bancos criados com a versão anterior do schema. O índice único impede e-mails duplicados sem diferenciar maiúsculas de minúsculas.
+Na inicialização, a aplicação aplica automaticamente `src/main/resources/db/schema.sql` ao banco configurado. O schema cria `usuario`, `produto`, `pedido` e `pedido_item`, incluindo as chaves estrangeiras dos pedidos e dos itens, e insere produtos de exemplo caso ainda não existam. A aplicação pode reaplicá-lo sem apagar os dados: a atualização adiciona `usuario.ativo` a bancos criados com a versão anterior do schema e o índice único impede e-mails duplicados sem diferenciar maiúsculas de minúsculas.
 
-Na inicialização, o listener registra `inicioAplicacao` como um `Instant` e testa a conexão PostgreSQL, registrando falhas no log do contexto. O listener de sessão mantém `sessoesAtivas` no contexto com atualização sincronizada.
+Se a conexão ou a aplicação do schema falhar, a aplicação não inicia e registra o erro no log, em vez de aceitar requisições que falhariam depois. Mantenha o PostgreSQL e o banco `loja_web` disponíveis: cadastros e pedidos são persistidos nele e permanecem após reiniciar a aplicação. O listener também registra `inicioAplicacao` como um `Instant`; o listener de sessão mantém `sessoesAtivas` no contexto com atualização sincronizada.
 
 ## Importante
 

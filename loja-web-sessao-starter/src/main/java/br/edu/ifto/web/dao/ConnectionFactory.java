@@ -8,7 +8,7 @@ public class ConnectionFactory {
     private static final String URL = System.getenv().getOrDefault(
         "DB_URL", "jdbc:postgresql://localhost:5432/loja_web");
     private static final String USER = System.getenv().getOrDefault("DB_USER", "postgres");
-    private static final String PASSWORD = System.getenv("DB_PASSWORD");
+    private static final String PASSWORD = System.getenv("admin123");
 
     static {
         try {
